@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Daniels | About &amp; Favorite Quotes</title>
+  <meta name="description" content="About John Daniels and a collection of favorite quotes on happiness, science, and self-discipline." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .tagline {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .motto {
+      font-size: 1.12rem;
+      padding: 1rem 1.25rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .link-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quote-card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .quote-text {
+      font-size: 1.08rem;
+      font-weight: 450;
+      margin-bottom: 0.65rem;
+      padding-right: 3.5rem;
+    }
+
+    .quote-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .quote-author {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      color: #22c55e;
+      border-color: #22c55e;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header.hero {
+        padding: 1.5rem 1.25rem;
+      }
+      .hero h1 {
+        font-size: 1.65rem;
+      }
+      .quote-card {
+        padding: 1.2rem 1.15rem;
+      }
+      .quote-text {
+        font-size: 1rem;
+        padding-right: 3.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="https://proudarts.com/">&larr; proudarts.com</a>
+      <button class="theme-btn" id="themeToggle" type="button">Light Mode</button>
+    </div>
+
+    <header class="hero">
+      <h1>John Daniels</h1>
+      <p class="tagline">Carbon Lifeform trying to understand my surroundings :-)</p>
+      <p class="motto">Don&rsquo;t let random chance control your destiny, go out and get what you want!</p>
+      <div class="links">
+        <a class="link-pill" href="https://proudarts.com/" target="_blank" rel="noopener noreferrer">
+          Website: proudarts.com
+        </a>
+        <a class="link-pill" href="https://www.youtube.com/@JohnDaniels" target="_blank" rel="noopener noreferrer">
+          YouTube: @JohnDaniels
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <h2 class="section-title">Favorite Quotes</h2>
+      <div class="quotes-list">
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Success Is measured In The Journey, Not The Destination&rdquo;</p>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Choose to be Happy..................Right Now!&rdquo;</p>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Without the tools of science, the machinery of life would be invisible.&rdquo;</p>
+          <div class="quote-footer">
+            <span class="quote-author">-Carl Sagan</span>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Long Term Happiness/Success = Appreciation + Realistic Expectations + Self-Discipline + Assertiveness&rdquo;</p>
+          <div class="quote-footer">
+            <span class="quote-author">-John Daniels</span>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Never depend on anyone else to make you happy&rdquo;</p>
+          <div class="quote-footer">
+            <span class="quote-author">-Nicole Foss</span>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Everything is Relative&rdquo;</p>
+          <div class="quote-footer">
+            <span class="quote-author">-John Daniels</span>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;Don&rsquo;t let random chance control your destiny, go out and get what you want!&rdquo;</p>
+          <div class="quote-footer">
+            <span class="quote-author">-John Daniels</span>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <button class="copy-btn" type="button" aria-label="Copy quote">Copy</button>
+          <p class="quote-text">&ldquo;We tend to forget that happiness doesn&rsquo;t come as a result of getting something we don&rsquo;t have, but rather of recognizing and appreciating what we do have.&rdquo;</p>
+          <div class="quote-footer">
+            <span class="quote-author">~Frederick Keonig</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <footer>
+      <p><a href="https://proudarts.com/">proudarts.com</a> &middot; <a href="https://www.youtube.com/@JohnDaniels" target="_blank" rel="noopener noreferrer">YouTube</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+      document.body.classList.add("light");
+      themeBtn.textContent = "Dark Mode";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeBtn.textContent = isLight ? "Dark Mode" : "Light Mode";
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const card = btn.closest(".quote-card");
+        const quote = card.querySelector(".quote-text").innerText;
+        const authorEl = card.querySelector(".quote-author");
+        const text = authorEl ? `${quote} ${authorEl.innerText}` : quote;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 1600);
+        } catch {
+          btn.textContent = "Error";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
